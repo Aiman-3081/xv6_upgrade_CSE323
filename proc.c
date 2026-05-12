@@ -319,46 +319,60 @@ wait(void)
 //  - choose a process to run
 //  - swtch to start running that process
 //  - eventually that process transfers control
-//      via swtch back to the scheduler.
+//      via swtch back to the scheduler
+
 void
 scheduler(void)
 {
   struct proc *p;
   struct cpu *c = mycpu();
   c->proc = 0;
-  
+
   for(;;){
-    // Enable interrupts on this processor.
     sti();
 
-    // Loop over process table looking for process to run.
     acquire(&ptable.lock);
-  
-  struct proc *highp;
-    highp = 0;
+
+    struct proc *p2;
+    int best_priority;
+    int found;
+
+    // STEP 1: find highest priority among RUNNABLE processes
+    found = 0;
+    best_priority = 999;
 
     for(p = ptable.proc; p < &ptable.proc[NPROC]; p++) {
-     if(p->state != RUNNABLE)
-       continue;
+      if(p->state != RUNNABLE)
+        continue;
 
-     if(highp == 0 || p->priority < highp->priority)
-      highp = p;
+      if(found == 0 || p->priority < best_priority){
+        best_priority = p->priority;
+        found = 1;
+      }
     }
 
-    if(highp != 0) {
-     p = highp;
+    // STEP 2: run ALL processes having that priority
+    if(found){
+      for(p2 = ptable.proc; p2 < &ptable.proc[NPROC]; p2++) {
 
-     c->proc = p;
-     switchuvm(p);
-     p->state = RUNNING;
+        if(p2->state != RUNNABLE)
+          continue;
 
-     swtch(&(c->scheduler), p->context);
-     switchkvm();
+        if(p2->priority != best_priority)
+          continue;
 
-     c->proc = 0;
+        c->proc = p2;
+        switchuvm(p2);
+        p2->state = RUNNING;
+
+        swtch(&(c->scheduler), p2->context);
+        switchkvm();
+
+        c->proc = 0;
+      }
     }
+
     release(&ptable.lock);
-
   }
 }
 

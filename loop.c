@@ -11,11 +11,6 @@ main(int argc, char *argv[])
 
     while(1)
     {
-    volatile int i;
-
-    for(i = 0; i < 1000000; i++);
-
-    sleep(1);
 
     }
 
