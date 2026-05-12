@@ -2,6 +2,8 @@ struct stat;
 struct rtcdate;
 struct pinfo;
 
+int getpriority(int pid);
+int setpriority(int pid1, int pr1, int pid2, int pr2, int pid3, int pr3);
 int getprocs(struct pinfo*, int);
 // system calls
 int fork(void);

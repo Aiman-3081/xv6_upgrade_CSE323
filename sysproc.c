@@ -105,3 +105,31 @@ sys_getprocs(void)
 
   return getprocs(up, max);
 }
+int
+sys_setpriority(void)
+{
+    int pid1, pr1, pid2, pr2, pid3, pr3;
+
+    if(argint(0, &pid1) < 0) return -1;
+    if(argint(1, &pr1) < 0) return -1;
+    if(argint(2, &pid2) < 0) return -1;
+    if(argint(3, &pr2) < 0) return -1;
+    if(argint(4, &pid3) < 0) return -1;
+    if(argint(5, &pr3) < 0) return -1;
+
+    setpriority(pid1, pr1);
+    setpriority(pid2, pr2);
+    setpriority(pid3, pr3);
+
+    return 0;
+}
+int
+sys_getpriority(void)
+{
+    int pid;
+
+    if(argint(0, &pid) < 0)
+        return -1;
+
+    return getpriority(pid);
+}

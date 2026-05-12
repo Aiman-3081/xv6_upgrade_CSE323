@@ -185,6 +185,8 @@ UPROGS=\
         _ps\
         _loop\
         _zom\
+        _setpriority\
+        _pro\
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)

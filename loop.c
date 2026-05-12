@@ -3,11 +3,21 @@
 #include "user.h"
 
 int
-main(void)
+main(int argc, char *argv[])
 {
-  while(1){
-    // infinite loop to keep CPU busy
-  }
+    int pid = getpid();
 
-  exit();
+    printf(1, "Loop process started. PID = %d\n", pid);
+
+    while(1)
+    {
+    volatile int i;
+
+    for(i = 0; i < 1000000; i++);
+
+    sleep(1);
+
+    }
+
+    exit();
 }
